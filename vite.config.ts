@@ -16,4 +16,15 @@ export default defineConfig({
       "@": path.resolve(__dirname, "src"),
     },
   },
+  // Нужно только для локальной разработки и онлайн-предпросмотра:
+  // dev-сервер слушает все интерфейсы и принимает внешние хосты.
+  // На Vercel используется статическая сборка из dist/, эти настройки не влияют на неё.
+  server: {
+    host: true,
+    allowedHosts: true,
+  },
+  preview: {
+    host: true,
+    allowedHosts: true,
+  },
 });
