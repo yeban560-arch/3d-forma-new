@@ -1,0 +1,147 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700;800&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --color-obsidian: #171816;
+  --color-ivory: #f5f2ec;
+  --color-arch-grey: #9d9b93;
+  --color-champagne: #d8c8a8;
+  --color-walnut: #94452e;
+  --color-olive: #5d6858;
+  --color-coral: #bd5a40;
+  --color-coral-deep: #a54931;
+  --color-cobalt: #3d4b5c;
+  --color-azure-dark: #2a353e;
+  --color-forest: #2b3a33;
+  --color-forest-dark: #1c2521;
+  --color-sun: #d9c59f;
+  --color-plum: #6b4a57;
+  --color-peach: #eee7dc;
+  --color-mint: #e8eae4;
+  --color-sky-tint: #ecebe7;
+  --color-butter: #efece5;
+  --color-lilac: #eceae6;
+}
+
+:root {
+  color: #171816;
+  background-color: #f5f2ec;
+  font-family: var(--font-sans);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --header-h: 76px;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+  background: #f5f2ec;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  overflow-x: hidden;
+  background: #f5f2ec;
+  color: #171816;
+}
+
+::selection {
+  background: #a54931;
+  color: #f5f2ec;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid #85634c;
+  outline-offset: 3px;
+}
+
+.architectural-grid {
+  background-image:
+    linear-gradient(to right, rgba(16, 17, 16, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 17, 16, 0.045) 1px, transparent 1px);
+  background-size: 88px 88px;
+}
+
+.architectural-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(245, 243, 238, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(245, 243, 238, 0.055) 1px, transparent 1px);
+  background-size: 96px 96px;
+}
+
+.section-line {
+  border-top: 1px solid rgba(16, 17, 16, 0.12);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Мягкий кастомный скроллбар для панелей конфигуратора */
+.config-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(16, 17, 16, 0.24) transparent;
+}
+
+@keyframes slow-scroll-hint {
+  0% { transform: translateY(-100%); }
+  60%, 100% { transform: translateY(100%); }
+}
+
+.scroll-line::after {
+  content: '';
+  display: block;
+  width: 1px;
+  height: 100%;
+  background: #101110;
+  animation: slow-scroll-hint 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff;
+  }
+}

@@ -1,0 +1,13 @@
+AddDefaultCharset UTF-8
+
+# Безопасные директивы только через IfModule — не вызовут ошибку 500,
+# даже если у вашего хостинга часть модулей отключена.
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css application/javascript application/json image/svg+xml
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType application/zip "access plus 1 week"
+</IfModule>
